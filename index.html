@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Puzzle Gambar — Susun 3x3 untuk Anak</title>
+<meta name="description" content="Puzzle gambar 3x3 untuk anak: kucing, mobil, rumah, ikan, roket, bianglala, perahu, kereta, dan kupu-kupu. Seret potongan ke papan sampai gambarnya jadi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ec8ff'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+<div id="stage">
+  <div id="tray" aria-hidden="true"></div>
+  <div id="board" aria-label="Papan puzzle">
+    <div id="ghost"></div>
+    <div id="slots"></div>
+    <div id="whole"></div>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="loading">🧩 Memuat puzzle…</div>
+
+<button id="btnPics" type="button" title="Pilih gambar (P)" aria-label="Pilih gambar"><span id="pbThumb"></span><span class="pbt"><b id="pbName">Kucing</b><small><span id="pbCount">0/9</span> cocok</small></span><i>▾</i></button>
+<div id="dots" aria-hidden="true"></div>
+<div id="topbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)">🔊</button>
+  <button id="btnMusic" class="chip" type="button" title="Musik">🎵</button>
+</div>
+<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">👆</span><span id="tipText">Seret potongan ke papan</span></div>
+<div id="toast"></div>
+
+<div id="pics" class="ov" hidden>
+  <div class="pbox">
+    <div class="phead"><h2>🧩 Pilih gambar</h2><span id="picDone"></span><button id="picsClose" class="px" type="button" aria-label="Tutup">✕</button></div>
+    <div id="picGrid"></div>
+    <div class="opt"><span>Bayangan gambar di papan</span><div class="seg"><button id="ghostOn" type="button">👀 Ada</button><button id="ghostOff" type="button">🙈 Tidak</button></div></div>
+  </div>
+</div>
+
+<div id="done" class="ov" hidden>
+  <div class="box"><div class="big" id="doneBig">🌟</div><h2 id="doneTitle">Hore, jadi!</h2><p id="doneText"></p>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Gambar berikutnya</button><button id="doneAgain" class="alt" type="button">🔀 Main lagi</button><button id="donePick" class="alt" type="button">🧩 Pilih gambar</button></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🧩🐱🚗🚀</div>
+    <h1>Puzzle Gambar</h1>
+    <p>Susun 9 potongan sampai gambarnya jadi. Seret potongan ke papan, atau ketuk potongan lalu ketuk tempatnya. Ketuk potongan dua kali kalau mau dibantu.</p>
+    <button id="btnStart" class="go" type="button">▶ Mulai</button>
+    <p class="keys">Keyboard: <kbd>P</kbd> pilih gambar · <kbd>M</kbd> suara</p>
+  </div>
+</div>
+<div id="musicBox"><div id="ytplayer"></div></div>
+
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
+</script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
