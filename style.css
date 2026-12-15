@@ -112,5 +112,6 @@ a.chip{touch-action:manipulation}
   .chip{min-width:44px;height:44px;font-size:18px}
   #topbar{gap:6px}
 }
-@media (max-height:440px){#btnPics{height:48px}#pbThumb{width:36px;height:36px}#dots{top:64px}.chip{height:44px;min-width:44px}#tip{height:44px}#picGrid{grid-template-columns:repeat(5,1fr)}}
+@media (min-aspect-ratio:4/3) and (max-height:700px){.pbox{width:min(760px,100%);padding:10px 14px 12px}#picGrid{grid-template-columns:repeat(5,1fr);gap:8px}.pcard{padding:5px 5px 6px;gap:3px}.pcard b{font-size:13px}.phead{margin-bottom:8px}.opt{margin-top:8px;padding-top:8px}}
+@media (max-height:440px){#btnPics{height:48px}#pbThumb{width:36px;height:36px}#dots{top:64px}.chip{height:44px;min-width:44px}#tip{height:44px}}
 @media (prefers-reduced-motion:reduce){#bg i,.piece.sel,.piece.wiggle{animation:none}}
