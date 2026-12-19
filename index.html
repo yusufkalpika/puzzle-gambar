@@ -28,7 +28,7 @@
 <button id="btnPics" type="button" title="Pilih gambar (P)" aria-label="Pilih gambar"><span id="pbThumb"></span><span class="pbt"><b id="pbName">Kucing</b><small><span id="pbCount">0/9</span> cocok</small></span><i>▾</i></button>
 <div id="dots" aria-hidden="true"></div>
 <div id="topbar">
-  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
   <button id="btnMute" class="chip" type="button" title="Suara (M)">🔊</button>
   <button id="btnMusic" class="chip" type="button" title="Musik">🎵</button>
 </div>
@@ -64,5 +64,6 @@
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
 <script src="app.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
