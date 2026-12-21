@@ -399,6 +399,7 @@ const PRAISE = ['Pintar!', 'Hebat!', 'Bagus!', 'Cocok!', 'Keren!', 'Pas!', 'Pint
 
 // ---------- keadaan ----------
 let cur = Math.min(Math.max(store.get('cur', 0), 0), PICS.length - 1);
+if (window.PzEco && !PzEco.owns(PICS[cur].id)) cur = PzEco.nextOwned(cur, PICS);
 let ghostOn = store.get('ghost', true);
 let done = new Set(store.get('done', []));
 let pieces = [], sel = null, finished = false, overlay = false, lastInput = performance.now();
@@ -566,7 +567,7 @@ function place(p) {
 }
 
 function complete() {
-  finished = true; done.add(PICS[cur].id); store.set('done', [...done]); fillPanel();
+  finished = true; done.add(PICS[cur].id); store.set('done', [...done]); fillPanel(); try { window.PzEco && PzEco.solved(PICS[cur].id, done.size); } catch (e) { }
   $('tip').classList.remove('show');
   setTimeout(() => {
     board.classList.add('complete'); stage.classList.add('complete');
@@ -585,6 +586,7 @@ function complete() {
 // ---------- panel pilih gambar ----------
 function fillPanel() {
   $('picGrid').innerHTML = PICS.map((p, i) => `<button class="pcard${i === cur ? ' cur' : ''}" data-i="${i}" type="button"><span class="pth" style="background-image:url(${render(p)})"></span><b>${p.emoji} ${p.name}</b>${done.has(p.id) ? '<em>✓</em>' : ''}</button>`).join('');
+  try { window.PzEco && PzEco.mark(PICS); } catch (e) { }
   $('picDone').textContent = `${done.size}/${PICS.length} selesai`;
   $('ghostOn').classList.toggle('on', ghostOn); $('ghostOff').classList.toggle('on', !ghostOn);
 }
@@ -597,14 +599,14 @@ $('picsClose').addEventListener('click', () => { S.click(); closePics(); });
 $('pics').addEventListener('click', (e) => { if (e.target === $('pics')) closePics(); });
 $('picGrid').addEventListener('click', (e) => {
   const b = e.target.closest('.pcard'); if (!b) return;
-  const i = +b.dataset.i; closePics(); hideOverlay('done'); S.click();
+  const i = +b.dataset.i; if (window.PzEco && !PzEco.owns(PICS[i].id)) { S.click(); PzEco.open(); return; } closePics(); hideOverlay('done'); S.click();
   newPuzzle(i); say(`Ayo susun gambar ${PICS[i].name.toLowerCase()}!`);
 });
 function setGhost(on) { ghostOn = on; store.set('ghost', on); board.classList.toggle('noghost', !on); fillPanel(); S.click(); }
 $('ghostOn').addEventListener('click', () => setGhost(true));
 $('ghostOff').addEventListener('click', () => setGhost(false));
 
-$('doneNext').addEventListener('click', () => { S.click(); hideOverlay('done'); const i = (cur + 1) % PICS.length; newPuzzle(i); say(`Ayo susun gambar ${PICS[i].name.toLowerCase()}!`); });
+$('doneNext').addEventListener('click', () => { S.click(); hideOverlay('done'); const i = window.PzEco ? PzEco.nextOwned(cur, PICS) : (cur + 1) % PICS.length; newPuzzle(i); say(`Ayo susun gambar ${PICS[i].name.toLowerCase()}!`); });
 $('doneAgain').addEventListener('click', () => { S.click(); hideOverlay('done'); newPuzzle(cur); });
 $('donePick').addEventListener('click', () => { hideOverlay('done'); openPics(); });
 
