@@ -366,7 +366,7 @@ function tip(emoji, text, ms) {
   clearTimeout(tipT); if (ms) tipT = setTimeout(() => $('tip').classList.remove('show'), ms);
 }
 
-// ---------- musik latar (YouTube, sama dengan game lain) ----------
+// ---------- musik latar (jingle TumbuhTahu, /core/musik.js) ----------
 const VIDEO = 'N3jCIKXM1Fs';
 let started = false;
 const music = (() => {
@@ -382,7 +382,7 @@ const music = (() => {
         events: { onReady: () => { ready = true; player.setVolume(vol); if (want && started) player.playVideo(); }, onError: () => { } },
       });
     };
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => toast('Musik tidak bisa dimuat (cek koneksi)'); document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = '/core/musik.js?v=1'; s.onerror = () => toast('Musik tidak bisa dimuat (cek koneksi)'); document.head.appendChild(s);
   }
   ui();
   return {
