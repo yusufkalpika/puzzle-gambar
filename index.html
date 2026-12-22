@@ -14,6 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ec8ff'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/core/font/nunito.css?v=1">
 <link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="/core/tampilan.css?v=1">
+<script src="/core/kualitas.js?v=1"></script>
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -68,10 +70,10 @@
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
 <script src="/core/config.js"></script>
-<script src="/core/tumbuhtahu-core.js?v=1.5.1"></script>
+<script src="/core/tumbuhtahu-core.js?v=1.5.2"></script>
 <script src="ekonomi.js?v=1"></script>
 <script src="app.js?v=7"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
-<style>/* HP sempit: HUD tidak menimpa tombol */@media (max-width:420px){#btnPics{zoom:.86}#topbar{zoom:.86}#tip{margin-top:2px}}</style>
+<script src="/core/tampilan.js?v=1"></script>
 </body>
 </html>
