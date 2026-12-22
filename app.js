@@ -382,7 +382,7 @@ const music = (() => {
         events: { onReady: () => { ready = true; player.setVolume(vol); if (want && started) player.playVideo(); }, onError: () => { } },
       });
     };
-    const s = document.createElement('script'); s.src = '/core/musik.js?v=1'; s.onerror = () => toast('Musik tidak bisa dimuat (cek koneksi)'); document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = '/core/musik.js?v=2'; s.onerror = () => toast('Musik tidak bisa dimuat (cek koneksi)'); document.head.appendChild(s);
   }
   ui();
   return {
